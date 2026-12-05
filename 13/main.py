@@ -51,14 +51,12 @@ def process_message(user_id, peer_id, text):
                 session.add(user)
                 session.commit()
 
-            # Команда отмена (сбрасывает состояние)
             if cmd == 'отмена':
                 user.state = None
                 session.commit()
                 send_message(peer_id, 'Действие отменено.', keyboard=get_main_keyboard())
                 return
 
-            # Если бот ждёт текст задачи после нажатия кнопки «Добавить»
             if user.state == 'waiting_task':
                 task = Task(user_id=user.id, text=text.strip())
                 user.state = None
