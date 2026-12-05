@@ -1,0 +1,5 @@
+PERSONAL_DATA.py
+db/
+*.db
+__pycache__/
+.venv/
